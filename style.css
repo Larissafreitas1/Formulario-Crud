@@ -1,0 +1,254 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap");
+
+* {
+  font-family: "Nunito", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.cad {
+  background-image: url(imagens/imagem.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+form {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-top: 90px;
+  backdrop-filter: blur(10px);
+  border: 2px solid white;
+  padding: 60px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 10px 2px rgba(238, 9, 142, 0.918);
+   width: 600px;  
+  height: 520px;
+}
+
+
+header {
+  text-align: center;
+  font-size: 20px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  background-color: rgba(171, 90, 137, 0.5);
+  width: 200px;
+  height: 60px;
+  border-radius: 0 0 20px 20px;
+}
+
+.cabeçalho a {
+  text-decoration: none;
+  color: white;
+}
+
+.cabeçalho a:hover {
+  color: aliceblue;
+}
+
+.cabeçalho header {
+  font-weight: 1000;
+  font-size: 38px;
+  color: white;
+}
+
+input {
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  height: 50px;
+  width: 100%;
+  padding: 0 10px 0 45px;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  transition: 0.2s ease;
+  color: white;
+}
+
+.email input,
+.senha input {
+  width: 420px;   
+  max-width: 100%;     
+  box-sizing: border-box; 
+}
+
+
+.coluna {
+  display: flex;
+  gap: 10px;
+  position: relative;
+}
+
+.final {
+  font-size: 15px;
+  font-weight: 500;
+  height: 45px;
+  width: 420px;
+  max-width: 100%;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  background: rgba(255, 255, 2555, 0.7);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  color: black;
+}
+
+.final:hover {
+  background: rgba(117, 3, 70, 0.5);
+  border: 2px solid white;
+  color: #fff;
+}
+
+.data {
+  color: black;
+}
+
+.botao {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-weight: 500;
+  margin-top: 10px;
+  border: none;
+  font-weight: 500;
+  padding: 8px 30px;
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+}
+
+.botoes {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border: none;
+  background: rgba(148, 4, 88, 0.918);
+  font-weight: 500;
+  padding: 8px 30px;
+  border-radius: 30px;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.botoes:hover,
+.botoes1:hover {
+  border: 2px solid white;
+}
+
+.botoes1 {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border: none;
+  background: rgba(168, 100, 140, 0.5);
+  font-weight: 500;
+  padding: 8px 30px;
+  border-radius: 30px;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.coluna i {
+  margin-left: 20px;
+}
+
+.nome {
+  position: relative;
+}
+.email {
+  position: relative;
+}
+.senha {
+  position: relative;
+}
+.ps_box_icon {
+  position: absolute;
+  top: 15px;
+}
+
+.ps_box_icon2 {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+}
+
+.ps_box_icon3 {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+}
+
+.bt-entrar {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  background: rgba(168, 100, 140, 0.5);
+  font-weight: 500;
+  padding: 8px 30px;
+  border-radius: 30px;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.bt-cadastro {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  background: rgba(148, 4, 88, 0.918);
+  font-weight: 500;
+  padding: 8px 30px;
+  border-radius: 30px;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.bt-entrar:hover,
+.bt-cadastro:hover {
+  border: 2px solid white;
+}
+
+
+.corpocrud{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url(imagens/fundo-violeta-textura-aquarela_1083-172.avif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+}
+
+.tabela {
+  padding: 12px 20px; 
+  text-align: center;
+  width: 100%;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 20px;      
+  text-align: center;      
+  border: 1px solid #333;  
+}
+
+.tituloc {
+  text-align: center;
+  margin-bottom: 20px;
+}
+

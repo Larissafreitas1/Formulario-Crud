@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body class="cad">
+    <div class="entrar">
+        <form id="loginForm">
+            <div class="cabeçalho">
+                <header>Entrar</header>
+                <div class="botao"><br><br>
+                    <a href="#" class="bt-entrar">Entrar</a>
+                    <a href="index.html" class="bt-cadastro">Cadastrar</a>
+                </div>
+                <br>
+            </div>
+            <div class="email">
+                <input type="text" name="email" placeholder="Email">
+                <div class="ps_box_icon2">
+                    <i class="fa-regular fa-envelope"></i>
+                </div> <br><br>
+            </div>
+            <div class="senha">
+                <input type="password" name="senha" placeholder="Senha">
+                <div class="ps_box_icon3">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+            </div> <br>
+            <button type="submit" class="final">Entrar</button>
+            <div>
+        </form>
+    </div>
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        document.querySelector("#loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const email = document.querySelector('input[name="email"]').value;
+            const senha = document.querySelector('input[name="senha"]').value;
+
+            try {
+                const resposta = await fetch("/entrar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const texto = await resposta.text();
+                alert(texto);
+
+                // 🔹 Redireciona se o login for bem-sucedido
+                if (resposta.ok && texto.includes("sucesso")) {
+                    window.location.href = "crud.html";
+                }
+            } catch (erro) {
+                alert("Erro ao tentar fazer login!");
+                console.error(erro);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="corpocrud">
+  <div class="crud">
+    <div class="tituloc">
+      <h1>Lista de Usuários</h1>
+    </div>
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Data Nasc</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="usuariosList"></tbody>
+    </table>
+  </div>
+  <script>
+    const lista = document.getElementById("usuariosList");
+
+    async function carregarUsuarios() {
+      const res = await fetch("/usuarios");
+      const usuarios = await res.json();
+      lista.innerHTML = "";
+      usuarios.forEach(u => {
+        lista.innerHTML += `
+      <tr>
+        <td>${u.id}</td>
+        <td>${u.nome}</td>
+        <td>${u.email}</td>
+        <td>${u.data_nascimento ? u.data_nascimento.split("T")[0] : ""}</td>
+        <td>
+          <button onclick="editar(${u.id})">Editar</button>
+          <button onclick="excluir(${u.id})">Excluir</button>
+        </td>
+      </tr>
+    `;
+      });
+    }
+
+    carregarUsuarios();
+
+    async function excluir(id) {
+      if (!confirm("Deseja realmente excluir?")) return;
+      const res = await fetch(`/usuarios/${id}`, { method: "DELETE" });
+      alert(await res.text());
+      carregarUsuarios();
+    }
+
+    async function editar(id) {
+      const nome = prompt("Novo nome:");
+      const email = prompt("Novo email:");
+      const senha = prompt("Nova senha:");
+      const data_nascimento = prompt("Nova data de nascimento (YYYY-MM-DD):");
+
+      const res = await fetch(`/usuarios/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, email, senha, data_nascimento })
+      });
+      alert(await res.text());
+      carregarUsuarios();
+    }
+  </script>
+
+</body>
+
+</html>
